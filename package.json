@@ -1,0 +1,28 @@
+{
+  "name": "mybeauty-facial-demo",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node cloudflare/build.mjs",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "dev": "npm run build && wrangler d1 migrations apply DB --local && wrangler dev",
+    "deploy": "npm run build && wrangler d1 migrations apply DB --remote && wrangler deploy"
+  },
+  "devDependencies": {
+    "wrangler": "4.177.0"
+  },
+  "cloudflare": {
+    "bindings": {
+      "DB": {
+        "description": "新建獨立 D1 資料庫，儲存療程、圖片和登入狀態。"
+      },
+      "ADMIN_EMAIL": {
+        "description": "店舖管理員的登入電郵。請使用店主自己的電郵地址。"
+      },
+      "ADMIN_PASSWORD": {
+        "description": "為管理後台設定獨立密碼，最少 12 個字元。請勿使用電郵或 Cloudflare 帳戶密碼。"
+      }
+    }
+  }
+}
